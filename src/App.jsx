@@ -5,12 +5,15 @@ import {
   Copy,
   Moon,
   Play,
+  QrCode,
   RotateCcw,
   Sun,
   Trophy,
   Users,
+  X,
   Zap,
 } from 'lucide-react';
+import QRCode from 'qrcode';
 import CameraMotionDetector from './components/CameraMotionDetector.jsx';
 import {
   fetchRoomScores,
@@ -38,6 +41,8 @@ export default function App() {
   const [roomCode, setRoomCode] = useState(getInitialRoom);
   const [handle, setHandle] = useState(getInitialHandle);
   const [copied, setCopied] = useState(false);
+  const [showQr, setShowQr] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState('');
 
   const [sbClient, setSbClient] = useState(undefined);
   const [mode, setMode] = useState('sandbox');
@@ -300,6 +305,18 @@ export default function App() {
     setTimeout(() => setCopied(false), 1800);
   };
 
+  useEffect(() => {
+    if (!showQr) return;
+    const url = `${window.location.origin}/?room=${encodeURIComponent(roomCode)}`;
+    QRCode.toDataURL(url, {
+      width: 260,
+      margin: 2,
+      color: { dark: '#0b0e13', light: '#ffffff' },
+    })
+      .then(setQrDataUrl)
+      .catch(() => setQrDataUrl(''));
+  }, [showQr, roomCode]);
+
   const avgMs = useMemo(() => {
     if (!reactionTimes.length) return 0;
     return Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length);
@@ -395,18 +412,26 @@ export default function App() {
             />
           </div>
 
-          <div className="flex items-end sm:col-span-4">
+          <div className="flex items-end gap-2 sm:col-span-4">
             <button
               type="button"
               onClick={copyInviteLink}
-              className={`flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 dark
                   ? 'border-[#2d3544] bg-[#1c222d] text-slate-200 hover:bg-[#252d3b]'
                   : 'border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200'
               }`}
             >
               {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Invite Link Copied' : 'Copy Room Invite Link'}
+              {copied ? 'Copied' : 'Copy Link'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowQr(true)}
+              className="flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-500 cursor-pointer"
+            >
+              <QrCode className="h-3.5 w-3.5" />
+              Room QR
             </button>
           </div>
         </section>
@@ -620,6 +645,43 @@ export default function App() {
           </div>
         </main>
       </div>
+
+      {showQr && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          onClick={() => setShowQr(false)}
+        >
+          <div
+            className={`w-full max-w-xs rounded-2xl border p-5 text-center ${cardBg}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-bold">Scan to Join Room</span>
+              <button
+                type="button"
+                onClick={() => setShowQr(false)}
+                className="rounded-lg p-1 text-slate-400 hover:text-slate-200 cursor-pointer"
+                aria-label="Close QR modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <p className="mt-1 text-xs font-mono-tabular text-emerald-500">{roomCode}</p>
+            <div className="mt-4 flex justify-center rounded-xl bg-white p-3">
+              {qrDataUrl ? (
+                <img src={qrDataUrl} alt={`QR code for room ${roomCode}`} className="h-56 w-56" />
+              ) : (
+                <div className="flex h-56 w-56 items-center justify-center text-xs text-slate-500">
+                  Generating QR...
+                </div>
+              )}
+            </div>
+            <p className={`mt-3 text-[11px] break-all ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
+              {`${window.location.origin}/?room=${roomCode}`}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
