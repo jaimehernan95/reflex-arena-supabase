@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Validate demo SVG XML
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('docs/assets/demo.svg')"
+      - name: Smoke test /healthz
+        run: |
+          PORT=3099 node server/index.js &
+          SRV_PID=$!
+          sleep 1
+          curl -sf http://localhost:3099/healthz
+          kill $SRV_PID

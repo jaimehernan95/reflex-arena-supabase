@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Reflex Arena live multiplayer reaction duel workflow">
+  <style>
+    .bg { fill: #0b0e13; }
+    .panel { fill: #141820; stroke: #252b36; stroke-width: 1.5; rx: 12; }
+    .title { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; fill: #f1f5f9; font-weight: 700; font-size: 16px; }
+    .muted { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; fill: #94a3b8; font-size: 12px; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: #e2e8f0; font-size: 12px; }
+    .emerald { fill: #10b981; }
+    .amber { fill: #f59e0b; }
+    .pad-wait { fill: #1a1612; stroke: #f59e0b; stroke-width: 1.5; animation: waitPulse 6s infinite; }
+    .pad-go { fill: #10b981; stroke: #34d399; stroke-width: 1.5; animation: goFlash 6s infinite; }
+    .row-new { animation: rowSlide 6s infinite; }
+    @keyframes waitPulse {
+      0%, 35% { opacity: 1; }
+      38%, 100% { opacity: 0.15; }
+    }
+    @keyframes goFlash {
+      0%, 35% { opacity: 0.12; }
+      38%, 72% { opacity: 1; }
+      75%, 100% { opacity: 0.12; }
+    }
+    @keyframes rowSlide {
+      0%, 70% { opacity: 0.35; }
+      75%, 100% { opacity: 1; }
+    }
+  </style>
+
+  <rect class="bg" width="880" height="340" rx="14" />
+
+  <!-- Header -->
+  <text x="28" y="36" class="title">REFLEX ARENA</text>
+  <rect x="165" y="21" width="112" height="20" rx="10" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-opacity="0.4" />
+  <text x="178" y="35" class="mono" fill="#34d399" font-size="10">SUPABASE LIVE</text>
+  <text x="680" y="35" class="mono" fill="#94a3b8">ROOM: TORONTO-MAIN</text>
+
+  <!-- Left Panel: Strike Pad -->
+  <rect class="panel" x="28" y="58" width="460" height="252" rx="12" />
+  <text x="48" y="84" class="muted">1. TAP, SPACEBAR, OR WEBCAM MOTION</text>
+
+  <rect class="pad-wait" x="48" y="102" width="200" height="184" rx="10" />
+  <text x="92" y="188" class="title" fill="#fbbf24">HOLD STEADY</text>
+  <text x="86" y="210" class="muted">Wait for signal...</text>
+
+  <rect class="pad-go" x="268" y="102" width="200" height="184" rx="10" />
+  <text x="312" y="188" class="title" fill="#064e3b">STRIKE NOW</text>
+  <text x="325" y="210" class="mono" fill="#064e3b">184 ms · +883</text>
+
+  <!-- Right Panel: Realtime Leaderboard -->
+  <rect class="panel" x="508" y="58" width="344" height="252" rx="12" />
+  <text x="528" y="84" class="muted">2. SUPABASE REALTIME LEADERBOARD</text>
+
+  <g class="row-new">
+    <rect x="528" y="104" width="304" height="42" rx="8" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.4" />
+    <text x="542" y="130" class="mono" fill="#fbbf24">01</text>
+    <text x="572" y="130" class="mono">jaime (CAM)</text>
+    <text x="720" y="130" class="mono" fill="#34d399">4,890 pts</text>
+  </g>
+
+  <rect x="528" y="156" width="304" height="42" rx="8" fill="#1c222d" />
+  <text x="542" y="182" class="mono" fill="#94a3b8">02</text>
+  <text x="572" y="182" class="mono">kestrel (TAP)</text>
+  <text x="720" y="182" class="mono" fill="#10b981">4,620 pts</text>
+
+  <rect x="528" y="208" width="304" height="42" rx="8" fill="#1c222d" />
+  <text x="542" y="234" class="mono" fill="#94a3b8">03</text>
+  <text x="572" y="234" class="mono">vortex (CAM)</text>
+  <text x="720" y="234" class="mono" fill="#10b981">4,190 pts</text>
+
+  <text x="528" y="282" class="muted">Synced via Postgres + Realtime Presence</text>
+</svg>
